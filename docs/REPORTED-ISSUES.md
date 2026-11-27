@@ -2,6 +2,38 @@
 
 Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-ISSUES.md).
 
+### ISSUE-015 — The privacy page and a docs card name only Credential Manager; a card says "secure by default"
+
+**Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series (point-of-view batches 2–11) · **Affects:** the docs site's privacy page (Android row) and home cards
+
+**Symptom.** The privacy page's Android row and a docs home card name only Android Credential Manager, but since 3.1.0 the GoogleSignIn flow runs first and Credential Manager is the fallback. Another home card says "secure by default", a claim the Story Bible bars without evidence.
+
+**Suggested fix.** Describe both Android flows in their real order on the privacy page and the card; replace "secure by default" with the specific behaviour (what is stored, where, under which keys).
+
+### ISSUE-014 — The README's persistence value and getIdToken type are wrong
+
+**Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series · **Affects:** `README.md` (configuration and API reference)
+
+**Symptom.** The README gives persistence `'none'`, but the config type takes `'memory'`; it types `getIdToken` as returning `string | null`, while the docs say `string`. A developer copying the README gets a type error or the wrong expectation.
+
+**Suggested fix.** Generate (or check) the README's option and return types against `src/` types, and make the docs and README agree.
+
+### ISSUE-013 — The docs site has no comparison pages, and the comparison data is past its refresh
+
+**Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series · **Affects:** `capacitor-auth-manager-docs` (`/compare` answers 404, rechecked 2026-11-27), `docs-data/comparison-hub/competitors.json` (14 rivals, `lastChecked` 2026-11-07)
+
+**Symptom.** The data for 14 rivals exists, but no page renders it, so `/compare` is a 404; the data is also 20 days old, past the 14-day refresh.
+
+**Suggested fix.** Refresh the data, then build the comparison hub pages from it (with both sitemaps), as the Comparison Hub standard asks.
+
+### ISSUE-012 — The docs, README and brand kit still show the old shield mark
+
+**Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series · **Affects:** the docs site header, favicon and social card (`static/img`), the README logo, `brand-kit/README.md`
+
+**Symptom.** The kit was redrawn on 9 Nov 2026 as an arch of bars, but the docs header, favicon, social card and the package README still show the earlier shield, and the kit's own README still describes it.
+
+**Suggested fix.** Export the arch-of-bars set from the kit masters to the docs' `static/img` and the README, update `brand-kit/README.md`, redeploy the docs and publish the README with the next patch.
+
 ### ISSUE-009 — docs site: wrong web token claim, stale Android FAQ, theme and font not applied
 - **Found:** 2026-11-03, LinkedIn card captures (docs build `main.85291707.js`).
 - `/providers/overview` line 40 says `result.credential.idToken` is populated on web; the web popup returns no ID token.
