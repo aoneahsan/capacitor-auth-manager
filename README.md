@@ -27,7 +27,7 @@
 | Everything | [All apps](https://capacitor-auth-manager-docs.aoneahsan.com/apps) |
 
 > [!IMPORTANT]
-> - **Google is the only enabled provider in `3.x`.** The other fourteen are present in the source but
+> - **Google is the only enabled provider in `4.x`.** The other fourteen are present in the source but
 >   un-registered — calling one throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. They are re-enabled one at a
 >   time, each verified on a device first.
 > - **`@capacitor/core` is a required peer** as of `3.0.0` — the native bridge imports Capacitor core
@@ -40,7 +40,7 @@ adapters ship with it, so the sign-in button is a few lines in whichever framewo
 
 | | |
 |---|---|
-| **Version** | `3.2.2` |
+| **Version** | `4.0.0` |
 | **License** | MIT |
 | **Node** | `>=24.0.0` |
 | **Platforms** | Web · iOS · Android |
@@ -122,10 +122,10 @@ Firebase-popup web flow that works and no native build to support.
 |---|---|---|
 | Web | ✅ | Google Identity Services. One-Tap / FedCM and Google's rendered button return an `idToken`; the OAuth2 popup fallback returns an `accessToken` (`webFlow`). |
 | Android | ✅ | GoogleSignIn account chooser, falling back to Credential Manager (bottom sheet, then the Sign in with Google button) — `androidFlow`. `serverClientId` is required to receive an `idToken`. |
-| iOS | ✅ | GoogleSignIn 10.x; iOS 15+. Returns `idToken`, `accessToken`, and `serverAuthCode` when configured. |
+| iOS | ✅ | GoogleSignIn 10.x; iOS 16+. Returns `idToken`, `accessToken`, and `serverAuthCode` when configured. |
 | Node / SSR | ✅ import | Importing is side-effect free since `3.0.0`; sign-in itself still needs a browser or a device. |
 
-Local release checks compile a clean Capacitor 8 consumer for Android debug and minified release builds. On macOS, run the iOS simulator compile check. Test sign-in with your app's OAuth clients on deployed devices before rollout.
+Local release checks compile a clean Capacitor 9 consumer for Android debug and minified release builds. On macOS, run the iOS simulator compile check. Test sign-in with your app's OAuth clients on deployed devices before rollout.
 
 <a id="requirements"></a>
 ## 📋 Requirements&nbsp;[#](#requirements)
@@ -133,13 +133,13 @@ Local release checks compile a clean Capacitor 8 consumer for Android debug and 
 | Requirement | Version | Why |
 |---|---|---|
 | Node | `>=24.0.0` | build and install only; the package itself runs in a browser or a webview. Current + latest Node only — no legacy targets |
-| `@capacitor/core` | `^7.4.2 \|\| ^8.0.0` | **required** peer — the native bridge imports it, including in web-only builds |
-| `@capacitor/preferences` | `^6 \|\| ^7 \|\| ^8` | optional peer — only for `CapacitorPreferencesStorage` |
+| `@capacitor/core` | `^9.0.0` | **required** peer — the native bridge imports it, including in web-only builds |
+| `@capacitor/preferences` | `^9.0.0` | optional peer — only for `CapacitorPreferencesStorage` |
 | `react` | `^16.8 \|\| ^17 \|\| ^18 \|\| ^19` | optional peer — only for `capacitor-auth-manager/react` |
 | `vue` | `^3.0.0` | optional peer — only for `capacitor-auth-manager/vue` |
 | `@angular/core`, `@angular/common`, `@angular/router` | `^22` | optional peers — Angular adapter |
 | `rxjs` | `^7` | optional peer — Angular observables |
-| Native build tools | JDK 21; iOS 15+ with CocoaPods | Android and iOS consumers |
+| Native build tools | JDK 21; Android API 26+; iOS 16+ with CocoaPods | Android and iOS consumers |
 
 You also need Google OAuth client IDs: a **Web** client for every platform, plus an **Android** client
 registered with your signing fingerprints and an **iOS** client if you ship those platforms.
@@ -279,7 +279,7 @@ const token = res.credential.idToken;
 | Option | Type | Default | What it does |
 |---|---|---|---|
 | `providers` | `Record<AuthProvider, ProviderOptions>` | `{}` | Per-provider configuration. |
-| `persistence` | `'local' \| 'session' \| 'none'` | `'local'` | Where auth state is kept between loads. |
+| `persistence` | `'local' \| 'session' \| 'memory'` | `'local'` | Where auth state is kept between loads; `memory` clears on restart. |
 | `storage` | `StorageInterface` | web storage | Custom backend — pass `CapacitorPreferencesStorage` or your own. |
 
 Google provider options:
@@ -315,7 +315,7 @@ A signature index. Full documentation is on the
 | `auth.getCurrentUser` | `() => AuthUser \| null` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
 | `auth.isAuthenticated` | `() => boolean` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
 | `auth.onAuthStateChange` | `(cb: AuthStateChangeCallback) => () => void` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
-| `auth.getIdToken` | `(options?: GetIdTokenOptions) => Promise<string \| null>` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
+| `auth.getIdToken` | `(options?: GetIdTokenOptions) => Promise<string>` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
 | `auth.refreshToken` | `(options?: RefreshTokenOptions) => Promise<AuthResult>` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
 | `auth.revokeAccess` | `() => Promise<void>` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
 | `auth.deleteAccount` | `() => Promise<void>` | [→](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton) |
@@ -408,7 +408,7 @@ It asks for Web/iOS OAuth client IDs and creates `capacitor-auth.config.json` pl
 | Symptom | Cause | Fix |
 |---|---|---|
 | `idToken` is `null` on Android | `serverClientId` missing, or the SHA fingerprint is not registered | Pass your **Web** client ID as `serverClientId` and register the app's SHA-1/SHA-256 on the Android OAuth client |
-| `PROVIDER_NOT_ENABLED` | that provider is not enabled yet in `3.x` | Only Google is available today — see [Roadmap](#roadmap) |
+| `PROVIDER_NOT_ENABLED` | that provider is not enabled yet in `4.x` | Only Google is available today — see [Roadmap](#roadmap) |
 | `window is not defined` on the server | you are on `< 3.0.0` | Upgrade — the singleton is lazy and storage is guarded since `3.0.0` |
 | `Cannot find module '…/core/auth-manager'` under Node | you are on `< 3.0.0` | Upgrade — every relative specifier carries its `.js` extension since `3.0.0` |
 | `POPUP_BLOCKED` on web with `webFlow: 'one-tap'` | One-Tap is suppressed (cooldown, FedCM opt-out, third-party cookies) | Use the default `webFlow: 'auto'` (falls back to the popup) or `'popup'`, or draw Google's button and use `webFlow: 'button'` — see [Advanced Features](#advanced-features) |
@@ -478,7 +478,7 @@ Server imports are safe. Configure/prepare/sign in in browser code or client com
 <a id="changelog"></a>
 ## 🔄 Changelog&nbsp;[#](#changelog)
 
-Latest release: **`3.2.2`** — documentation only: an "Available on" table under the badges lists npm, the docs and the page listing both. No API or behaviour change. See the changelog for the full history.
+Latest release: **`4.0.0`** — Capacitor 9 support with Android's current build toolchain and an iOS 16 deployment floor. Existing Capacitor 7/8 apps should stay on 3.x until they migrate. See the changelog for the full history.
 
 Full history: [CHANGELOG.md](https://github.com/aoneahsan/capacitor-auth-manager/blob/main/CHANGELOG.md).
 

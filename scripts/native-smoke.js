@@ -96,12 +96,14 @@ try {
   if (platform === 'android') {
     const appBuildPath = path.join(scratch, 'android/app/build.gradle');
     const appBuild = fs.readFileSync(appBuildPath, 'utf8');
-    if (!appBuild.includes('minifyEnabled false'))
-      throw new Error('Android template release minification changed');
-    fs.writeFileSync(
-      appBuildPath,
-      appBuild.replace('minifyEnabled false', 'minifyEnabled true')
-    );
+    if (appBuild.includes('minifyEnabled false')) {
+      fs.writeFileSync(
+        appBuildPath,
+        appBuild.replace('minifyEnabled false', 'minifyEnabled true')
+      );
+    } else if (!appBuild.includes('minifyEnabled true')) {
+      throw new Error('Android template has no recognized release minification setting');
+    }
     run(
       process.platform === 'win32' ? 'cmd.exe' : './gradlew',
       [

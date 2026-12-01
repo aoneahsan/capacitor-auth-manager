@@ -5,6 +5,23 @@ All notable changes to `capacitor-auth-manager` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] — 2026-12-01
+
+### Breaking changes
+
+- Supports Capacitor 9 only. Applications on Capacitor 7 or 8 should remain on the 3.x package line until their Capacitor core, CLI and native platforms are upgraded together.
+- Raises the iOS deployment target to 16 and the Android minimum SDK to 26, following Capacitor 9's native floors.
+
+### Changed
+
+- Android builds with AGP 9.4.1 and compile SDK 37; the consuming app continues to choose its target SDK. The plugin uses `googleid` 1.2.1 and passes Capacitor 9 consumer debug and minified release builds.
+- Kept GoogleSignIn 21.6.0 for the Play-installed fallback. The newer 22.x line removed its API, so changing it requires a verified replacement on devices.
+- Updated compatible JavaScript dependencies and kept the strict TypeScript 6 lint and typecheck gates while current tooling rejects TypeScript 7.
+
+### Documentation
+
+- Corrected the README's `persistence: 'memory'` option and `getIdToken(): Promise<string>` signature.
+
 ## [3.2.2] — 2026-11-20
 
 Documentation release: no API or behaviour change.

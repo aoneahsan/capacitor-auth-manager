@@ -1,6 +1,6 @@
 # AGENTS.md — capacitor-auth-manager
 
-**Last Updated:** 2026-10-20
+**Last Updated:** 2026-12-01
 
 Contributor + AI-assistant guide for this MIT-licensed Capacitor authentication plugin.
 
@@ -16,7 +16,7 @@ matching native/source/docs guide. The active fleet state is at
 Firebase-agnostic **Google authentication** for Capacitor + web — a drop-in alternative to
 `@codetrix-studio/capacitor-google-auth`. `auth.signIn(AuthProvider.GOOGLE)` returns a Google credential
 `{ idToken, accessToken?, serverAuthCode?, user }` on web (Google Identity Services), iOS (GoogleSignIn) and
-Android (Credential Manager); the app does its own Firebase `signInWithCredential`. Works with React, Vue,
+Android (GoogleSignIn with Credential Manager fallback); the app does its own Firebase `signInWithCredential`. Works with React, Vue,
 Angular, and vanilla JS.
 
 **Status: Google-first, on every layer.** Only Google is enabled. The other providers' web code lives in
@@ -29,8 +29,8 @@ one at a time.
 
 - `src/` — TypeScript: `core/` (auth manager, provider registry, platform), `providers/` (base + `web/` +
   `native/google-native-provider.ts`), `react/` `vue/` `angular/` adapters, `utils/`, `definitions.ts`.
-- `ios/Plugin/` — Swift plugin (Google: GoogleSignIn). `android/src/main/` — Java plugin (Google: Credential
-  Manager). `*/disabled-native-providers/` — kept-but-not-built native code for future providers.
+- `ios/Plugin/` — Swift plugin (Google: GoogleSignIn). `android/src/main/` — Java plugin (GoogleSignIn
+  with Credential Manager fallback). `*/disabled-native-providers/` — kept-but-not-built native code for future providers.
 - `dist/` — build output (generated; not committed). `scripts/configure.js` — the published config CLI (`bin`).
 
 <!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
@@ -50,7 +50,7 @@ corepack yarn prettier          # format
 
 Google/auth behavior tests run with `yarn test`. The tarball smoke test (`test/tarball-smoke.test.js`, node:test) — it guards the
 Node ESM / SSR import path that no repo build exercises. Real Google auth flows are validated manually on devices:
-the native code compiles in a clean Capacitor 8 app, but a green build is not a runtime test — verify Google
+the native code compiles in a clean Capacitor 9 app, but a green build is not a runtime test — verify Google
 sign-in on a device before rolling a version out.
 
 ## Hard rules

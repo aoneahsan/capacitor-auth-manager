@@ -68,6 +68,9 @@ Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-I
   exception class without account identifiers or token values. The packed package built in a clean Capacitor 8
   consumer for debug and minified release (281 Gradle tasks). The deprecated-API note remains. Play-installed
   device results are still needed before changing the default path or removing the legacy API.
+- **2026-12-01 progress:** The 4.0.0 candidate builds in a clean Capacitor 9 consumer for Android debug and
+  R8-minified release. GoogleSignIn remains the default path; the device check is still required before
+  replacing it with a supported API. `play-services-auth` 22.x still removes the classes this path uses.
 - **Priority:** low (build note only; sign-in works). Needs the owner for the Play-installed device test.
 
 ### ISSUE-011 — One Tap uses FedCM-unsupported status methods and draws an inline style under strict CSP

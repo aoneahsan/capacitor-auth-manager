@@ -1,6 +1,6 @@
 # Capacitor Auth Manager: AI integration guide
 
-Release: **3.2.2**. Audience: Claude Code, Codex, and developers integrating Google sign-in.
+Release: **4.0.0**. Audience: developers integrating Google sign-in.
 Use this guide from the installed package; the npm README and [documentation](https://capacitor-auth-manager-docs.aoneahsan.com) describe the same release.
 
 <a id="table-of-contents"></a>
@@ -24,9 +24,9 @@ Use this guide from the installed package; the npm README and [documentation](ht
 | Package responsibility | Platform dispatch, Google SDK invocation, normalized `{ user, credential }`, observable local state |
 | Firebase dependency | None; install Firebase in the app |
 | Node | ≥24 for installation/tooling; imports are server-safe, sign-in runs in a browser or native app |
-| Capacitor | `@capacitor/core` is required even on web; peers support 7.4.2 and 8.x |
-| Native floors | Android API 24; iOS 15; native builds require JDK 21 |
-| Upgrade from 2.4.x | Node floor rises, iOS floor rises, Angular peers are 22.x; web may return an access token instead of an ID token |
+| Capacitor | `@capacitor/core` 9.x is required even on web; Capacitor 7/8 apps use the 3.x package line |
+| Native floors | Android API 26; iOS 16; native builds require JDK 21 |
+| Upgrade from 3.x | Upgrade the consuming app's Capacitor core, CLI and platforms to 9 together; raise the iOS deployment target to 16 |
 
 Read the actual installed `.d.ts` declarations before inventing a method. Public imports are
 `capacitor-auth-manager`, `/core`, `/react`, `/vue`, `/angular`, `/providers/web`, and `/package.json`.
@@ -38,7 +38,7 @@ The root exports the `auth` singleton, `AuthProvider`, `AuthErrorCode`, `AuthErr
 ## 📦 Setup&nbsp;[#](#setup)
 
 ```bash
-yarn add capacitor-auth-manager@3.2.2 @capacitor/core firebase
+yarn add capacitor-auth-manager@4.0.0 @capacitor/core@^9 firebase
 # Native applications only, after the platform projects exist:
 yarn cap sync
 ```
@@ -115,7 +115,7 @@ For authenticated backend requests, get a **Firebase** ID token from `firebaseAu
 |---|---|
 | Web | Enable Google in Firebase Auth. Register production and development origins on the Web OAuth client and app domains in Firebase Auth. Load GIS from `https://accounts.google.com/gsi/client`; allow the Google endpoints required by your CSP. Popup flows require a click and appropriate COOP settings. |
 | Android | Register the exact application ID and debug, release, and Play App Signing SHA-1/SHA-256 fingerprints. Use the Web OAuth client ID as `serverClientId`. A Google account/Play Services must be available. `google-services.json` belongs to the consuming Firebase app configuration, not this package. |
-| iOS | Register the exact bundle ID and iOS OAuth client. Set `iosClientId` or `GIDClientID`, and the reversed iOS client ID in `CFBundleURLTypes`. CocoaPods consumers use GoogleSignIn 10.x; set the deployment target to iOS 15 or later. With Capacitor 8 use `yarn cap add ios --packagemanager CocoaPods`; this package currently has no Swift Package Manager manifest. |
+| iOS | Register the exact bundle ID and iOS OAuth client. Set `iosClientId` or `GIDClientID`, and the reversed iOS client ID in `CFBundleURLTypes`. CocoaPods consumers use GoogleSignIn 10.x; set the deployment target to iOS 16 or later. Use `yarn cap add ios --packagemanager CocoaPods`; this package currently has no Swift Package Manager manifest. |
 
 [Web](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web),
 [Android](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android), and
@@ -143,7 +143,7 @@ Account linking, account deletion, and profile updates in Firebase belong to Fir
 
 Default JS storage persists profile metadata, never token strings. Android credentials are kept in process memory;
 iOS relies on GoogleSignIn's SDK Keychain and no longer duplicates credentials in UserDefaults.
-The major upgrade removes the package's legacy Android credential store and iOS credential copies; users may need to sign in again.
+The 3.0.0 upgrade removed the package's legacy Android credential store and iOS credential copies; users upgrading from 2.x may need to sign in again.
 `CapacitorPreferencesStorage` is not encrypted secure storage. If your app persists secrets, it owns a reviewed Keychain/Keystore adapter.
 A cached profile is not an authorization decision. Firebase/server verification is required.
 

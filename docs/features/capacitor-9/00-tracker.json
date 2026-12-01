@@ -1,0 +1,16 @@
+{
+  "feature": "capacitor-9",
+  "planFile": "docs/features/capacitor-9/00-overview.md",
+  "lastUpdated": "2026-12-01",
+  "subTasks": [
+    { "id": "inventory", "status": "complete" },
+    { "id": "native-and-package-migration", "status": "complete" },
+    { "id": "candidate-verification", "status": "complete" },
+    { "id": "release-and-docs", "status": "pending" },
+    { "id": "owner-review", "status": "blocked", "awaitingUser": true }
+  ],
+  "runHistory": [
+    { "date": "2026-12-01", "event": "Read package and native guides, npm peer versions and Capacitor 9 upgrade guides; prepared release plan." },
+    { "date": "2026-12-01", "event": "Migrated the package to Capacitor 9 and prepared 4.0.0 release documents. Forced typecheck, lint, build, 35 tests, tarball smoke, podspec syntax, archive content comparison and Android debug plus minified release consumer builds passed. iOS compilation requires macOS." }
+  ]
+}

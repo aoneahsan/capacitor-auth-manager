@@ -1,50 +1,23 @@
 # Package inventory
 
-Last Updated: 2026-11-22 (Angular 22.3.0, Rollup 4.68.8, Trapeze 7.1.13, typescript-eslint 8.73.0 (minimatch 11, recursive audit clean), Vue 3.5.46; TypeScript still ~6.0.3, typescript-eslint 8.73.0 peers <6.1.0). Earlier 2026-11-16 (Node 26.13.1 fleet pass: dev `.nvmrc` 24 → 26.13.1, consumer `engines.node >=24.0.0` unchanged; Capacitor 8.6.2, Angular 22.2.6, ESLint 10.15, Prettier 3.10.1, Rollup 4.68.3, typescript-eslint 8.72.2, Vue 3.5.45; no majors). Earlier 2026-11-04 (Capacitor 8.6, `tslib` 2.9.1, ESLint 10.14, Rollup 4.67, typescript-eslint 8.72, Angular 22.2.4)
+Last Updated: 2026-12-01. Version 4.0.0 targets Capacitor 9 only. The 3.x line remains available for Capacitor 7/8 applications.
 
-Package manager: Yarn 4.18.1. The committed lock resolves the current compatible patch releases inside the
-declared ranges; the production package version remains 3.0.0 because this pass changes development tooling
-and dependency resolution only. The recursive package audit reports zero advisories.
+Yarn 4.18.1 owns the lockfile. `tslib` is the sole runtime dependency; Capacitor and framework packages are consumer peers. This release uses Capacitor core, CLI, Android and iOS 9.0.0, Preferences 9.0.2, ESLint 10.16.0, Rollup 4.69.2 and typescript-eslint 8.74.0. Other direct development dependencies were updated to their current compatible stable releases in `package.json` and `yarn.lock`.
 
-| Dependency | Range | Purpose |
-|---|---|---|
-| `tslib` | `^2.9.1` | TypeScript runtime helpers |
-| `@angular/common` | `^22.3.0` | Angular adapter templates/module dependency |
-| `@angular/core` | `^22.3.0` | Angular adapter injection and decorators |
-| `@angular/platform-browser` | `^22.3.0` | Required Angular router peer for build/smoke |
-| `@angular/router` | `^22.3.0` | Angular route guards |
-| `@capacitor/android` | `^8.6.2` | Native Android compile consumer |
-| `@capacitor/cli` | `^8.6.2` | Native consumer setup and sync |
-| `@capacitor/core` | `^8.6.2` | Plugin bridge; required runtime peer |
-| `@capacitor/ios` | `^8.6.2` | Native iOS compile consumer |
-| `@capacitor/preferences` | `^8.0.1` | Optional metadata storage peer |
-| `@rollup/plugin-json` | `^6.1.0` | JSON import support |
-| `@rollup/plugin-node-resolve` | `^16.0.3` | Bundled module resolution |
-| `@trapezedev/configure` | `^7.1.13` | Required native configuration tooling |
-| `@types/node` | `^26.6.6` | Build/test Node declarations |
-| `@types/react` | `^19.3.0` | React adapter declarations |
-| `eslint` | `^10.15.0` | Static lint checks |
-| `prettier` | `^3.10.1` | Formatting |
-| `react` | `^19.3.1` | Optional React adapter peer and smoke checks |
-| `rimraf` | `^6.1.4` | Clean generated artifacts |
-| `rollup` | `^4.68.8` | IIFE and CommonJS output |
-| `rxjs` | `^7.8.2` | Angular observables; optional peer |
-| `typescript` | `~6.0.3` | Compiler; pin ~6.0.3 because TS7 removes toolchain JS APIs |
-| `typescript-eslint` | `^8.73.0` | ESLint TypeScript parser/rules |
-| `vue` | `^3.5.46` | Optional Vue adapter peer |
+## Native dependencies and floors
 
-## Native dependencies
+Android uses Capacitor 9's AGP 9.4.1 toolchain with compile SDK 37 and minimum SDK 26. The plugin does not set a target SDK; the consuming app owns that setting. The clean consumer's debug and minified release builds both pass. `googleid` advances from 1.1.1 to 1.2.1; its previous Kotlin metadata failure under the Capacitor 8 toolchain did not recur under AGP 9. Credential Manager remains 1.6.0 and AppCompat remains 1.8.0. JDK 21 is used for native builds.
 
-Android uses play-services-auth 21.6.0 (GoogleSignIn, the default path since 3.1.0), Credential Manager 1.6.0, googleid 1.1.1, AppCompat 1.8.0, JDK 21, and SDK 36. The Gradle plugin stays on the Capacitor 8 template-compatible 8.13.0 line; moving independently to AGP 9 is not supported by that host template. Recheck when Capacitor's stable Android template adopts AGP 9. GoogleSignIn 10.x requires iOS 15. The package removed security-crypto: credentials remain in memory instead of using its deprecated encrypted-preferences API.
+Gradle 9.8.2 reports one upstream deprecation while applying AGP 9.4.1: `Configuration.setVisible(boolean)`, scheduled for removal in Gradle 11. `--warning-mode all` locates it at the application plugin application line; the debug and minified release builds pass. Recheck on the next AGP/Gradle update and remove this note when the warning disappears.
 
-## Toolchain pin and temporary transitive fixes
+iOS now requires deployment target 16 and Capacitor iOS 9. The CocoaPods dependency is `Capacitor >= 9, < 10`; GoogleSignIn remains 10.x. The podspec was checked on Linux, but an iOS compile and device OAuth flow require macOS and configured clients.
 
-TypeScript remains ~6.0.3: typescript-eslint still peers below 6.1 and Capacitor CLI needs the TypeScript JS API. Recheck TS7 after both support it; remove the pin after typecheck/lint/cap sync and consumer tests pass. No warnings are suppressed.
+`com.google.android.gms:play-services-auth` stays at **21.6.0**. Version 22 removed the `com.google.android.gms.auth.api.signin.*` classes used by the default GoogleSignIn path, which restored Play-installed sign-in in 3.1.0. Removing that path without a working replacement would break production consumers. Recheck when an upstream-supported replacement works for Play-installed apps, then migrate the call sites and dependency together. This is tracked in ISSUE-010.
 
-The latest plist 3.1.1 pins vulnerable xmldom 0.9.10; the scoped `plist/@xmldom/xmldom` resolution uses patched 0.9.12. The latest xcode 3.0.1 uses vulnerable uuid 7; the scoped `xcode/uuid` resolution uses the patched CommonJS-capable 11.1.1 release. These are development-tool dependencies, not this library's runtime dependencies. Recheck when either parent updates; remove each scoped resolution when the normal lockfile resolves a patched release and native/CLI smoke checks pass.
+## Toolchain hold
 
-Runtime dependency is tslib only. Framework/Capacitor peers belong to the consuming application; its lockfile and security audit remain its responsibility. Trapeze's empty apps-config.yaml is intentional: this library has no application IDs or native application targets to rewrite. Consumer apps maintain their own platform configuration.
+TypeScript remains `~6.0.3`. Current typescript-eslint 8.74.0 declares `<6.1.0`, and the Capacitor CLI still calls TypeScript's removed JavaScript API. TypeScript 7 is not a valid upgrade while both tools reject it; dropping typescript-eslint would remove the existing typed lint rules and weaken the gate. Recheck both upstream releases, then require a clean forced typecheck, zero-warning ESLint, package tests and Capacitor 9 native smoke before removing the pin. No errors or warnings are suppressed.
 
-Googleid remains 1.1.1: 1.2.1 carries Kotlin 2.4 metadata which the current Capacitor 8 AGP 8.13 lint cannot parse. Debug compilation passed with 1.2.1, but minified release validation exposed the mismatch. Recheck when Capacitor adopts a compatible lint/R8 toolchain; update googleid after clean debug and minified-release builds without metadata errors. The stable pin is explicit; no lint suppression is used.
+The scoped `plist/@xmldom/xmldom` resolution selects patched 0.9.12 because plist 3.1.1 resolves vulnerable 0.9.10. The scoped `xcode/uuid` resolution selects patched CommonJS-capable 11.1.1 because xcode 3.0.1 resolves vulnerable uuid 7. Recheck when either parent updates; remove a resolution when the normal lockfile resolves a patched version and CLI/native smoke passes.
 
-play-services-auth is pinned to **21.6.0**: 22.0.0 removed `com.google.android.gms.auth.api.signin.*` (verified 2026-10-29 by listing the classes in both AARs), and GoogleSignIn is the default Android path since 3.1.0 because Credential Manager alone refused Play-installed builds. `credentials-play-services-auth` 1.6.0 pulls 21.1.1, so Gradle resolves the pin. Recheck when Google ships a supported 22.x replacement for silent ID-token sign-in; then the legacy path and this pin go together.
+Trapeze's empty `apps-config.yaml` is intentional: this library has no application IDs to rewrite. Consumer apps maintain their own platform configuration. A native compile verifies compatibility of the build, not Google sign-in on a configured device.
