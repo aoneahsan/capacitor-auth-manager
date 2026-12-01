@@ -2,6 +2,14 @@
 
 Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-ISSUES.md).
 
+### ISSUE-016 — Docs build generates pages but does not exit on Linux
+
+**Status:** OPEN · **Found:** 2026-12-01 during the 4.0.0 docs release · **Affects:** the separate public `capacitor-auth-manager-docs` repository on Node 26.13.1, Yarn 4.18.1 and Docusaurus 3.10.2.
+
+**Reproduction.** `yarn typecheck` exits 0. `yarn build` generates 41 raw pages and prints `[SUCCESS] Generated static files in "build"`, then remains running for over two minutes with a live Docusaurus process. Running `node --no-experimental-webstorage node_modules/@docusaurus/core/bin/docusaurus.mjs build` directly has the same result; a 45-second hard timeout exits 137. No browser preview or deployment can count this as a clean build gate. The compiled HTML files exist, but the process exit and its cause need verification.
+
+**2026-12-01 progress.** The open handle was a `GetAddrInfoReqWrap` left by Node 26's built-in `fetch` after its 10-second abort during the docs plugin's catalogue read. A direct HTTPS read using `dns.resolve4` returned the live catalogue with HTTP 200 and exited cleanly. The docs plugin now uses that build-only transport in local docs commit `615097b`; `yarn typecheck && yarn build` exits 0 and produces the 41 pages. Agent360 visibly rendered the corrected home and Android pages at 1854 CSS px with empty console logs. Controlled 1440/390 captures, push, deployment and live verification remain open. Recheck the native fetch path on a later Node stable update. **Priority:** high for the pending docs release. Found while finishing Capacitor 9 docs; source fix belongs to the docs repo.
+
 ### ISSUE-015 — The privacy page and a docs card name only Credential Manager; a card says "secure by default"
 
 **Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series (point-of-view batches 2–11) · **Affects:** the docs site's privacy page (Android row) and home cards
@@ -9,6 +17,8 @@ Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-I
 **Symptom.** The privacy page's Android row and a docs home card name only Android Credential Manager, but since 3.1.0 the GoogleSignIn flow runs first and Credential Manager is the fallback. Another home card says "secure by default", a claim the Story Bible bars without evidence.
 
 **Suggested fix.** Describe both Android flows in their real order on the privacy page and the card; replace "secure by default" with the specific behaviour (what is stored, where, under which keys).
+
+**2026-12-01 progress.** The docs source now names GoogleSignIn first on the privacy page and both home cards, and the unsupported security slogan is gone. The correction remains open until the built docs pass the controlled mobile render gate and the live site is verified.
 
 ### ISSUE-013 — The docs site has no comparison pages, and the comparison data is past its refresh
 
@@ -63,7 +73,16 @@ Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-I
 - **2026-12-01 progress:** The 4.0.0 candidate builds in a clean Capacitor 9 consumer for Android debug and
   R8-minified release. GoogleSignIn remains the default path; the device check is still required before
   replacing it with a supported API. `play-services-auth` 22.x still removes the classes this path uses.
-- **Priority:** low (build note only; sign-in works). Needs the owner for the Play-installed device test.
+- **2026-12-01 replacement check:** Google's [22.0.0 release notes](https://developers.google.com/android/guides/releases)
+  explicitly direct authentication to [Credential Manager](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation).
+  The package already uses its `GetGoogleIdOption` bottom sheet and `GetSignInWithGoogleOption` button. In a detached
+  trial worktree, `play-services-auth` 22.0.0 plus removal of `GoogleLegacySignIn.java` and a Credential Manager
+  default passed a packed Capacitor 9 consumer's Android debug and R8-minified release builds (206 Gradle tasks).
+  No device was connected (`adb devices -l` listed none), so this proves compilation only. The earlier
+  Play-installed 3.0.0 failure remains the live regression risk. The trial was not published or merged.
+- **Priority:** high: latest stable dependency adoption is blocked by a previously observed native sign-in
+  regression. Play-installed Android 14+ device evidence for both credential-provider states, sign-out and
+  token refresh is required before replacing the working default. Do not infer runtime success from Gradle.
 
 ### ISSUE-011 — One Tap uses FedCM-unsupported status methods and draws an inline style under strict CSP
 - **Found:** 2026-11-10 while finishing NetCage `/complete-project` run `2026-11-06-0101`; consumer package `capacitor-auth-manager` 3.2.0.

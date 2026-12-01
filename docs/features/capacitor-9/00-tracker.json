@@ -9,11 +9,13 @@
     { "id": "npm-publication", "status": "complete" },
     { "id": "registry-consumer", "status": "complete" },
     { "id": "docs-live", "status": "pending" },
+    { "id": "google-v22-device-migration", "status": "blocked", "awaitingUser": true },
     { "id": "owner-review", "status": "blocked", "awaitingUser": true }
   ],
   "runHistory": [
     { "date": "2026-12-01", "event": "Read package and native guides, npm peer versions and Capacitor 9 upgrade guides; prepared release plan." },
     { "date": "2026-12-01", "event": "Migrated the package to Capacitor 9 and prepared 4.0.0 release documents. Forced typecheck, lint, build, 35 tests, tarball smoke, podspec syntax, archive content comparison and Android debug plus minified release consumer builds passed. iOS compilation requires macOS." },
-    { "date": "2026-12-01", "event": "Owner approved GATE 4 release copy. Commit 0f1bba0 pushed on main; capacitor-auth-manager@4.0.0 published to npm and installed from the registry for CJS/ESM tarball smoke. The private registry consumer passed forced TypeScript, lint, web build, cap sync, Android debug and minified release; its merged manifest has min SDK 26, target SDK 37 and backup disabled. Docs live verification remains open." }
+    { "date": "2026-12-01", "event": "Owner approved GATE 4 release copy. Commit 0f1bba0 pushed on main; capacitor-auth-manager@4.0.0 published to npm and installed from the registry for CJS/ESM tarball smoke. The private registry consumer passed forced TypeScript, lint, web build, cap sync, Android debug and minified release; its merged manifest has min SDK 26, target SDK 37 and backup disabled. Docs live verification remains open." },
+    { "date": "2026-12-01", "event": "Checked Google's official 22.0.0 migration path: Credential Manager is the replacement. A detached trial removing GoogleLegacySignIn and using play-services-auth 22.0.0 passed a packed Capacitor 9 Android debug and R8 release build; no ADB device was connected, so the previously failing Play-installed sign-in path remains blocked on device evidence. Published 4.0.0 stays on 21.6.0." }
   ]
 }

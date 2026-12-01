@@ -12,7 +12,7 @@ Gradle 9.8.2 reports one upstream deprecation while applying AGP 9.4.1: `Configu
 
 iOS now requires deployment target 16 and Capacitor iOS 9. The CocoaPods dependency is `Capacitor >= 9, < 10`; GoogleSignIn remains 10.x. The podspec was checked on Linux, but an iOS compile and device OAuth flow require macOS and configured clients.
 
-`com.google.android.gms:play-services-auth` stays at **21.6.0**. Version 22 removed the `com.google.android.gms.auth.api.signin.*` classes used by the default GoogleSignIn path, which restored Play-installed sign-in in 3.1.0. Removing that path without a working replacement would break production consumers. Recheck when an upstream-supported replacement works for Play-installed apps, then migrate the call sites and dependency together. This is tracked in ISSUE-010.
+`com.google.android.gms:play-services-auth` stays at **21.6.0**. [Google's 22.0.0 release notes](https://developers.google.com/android/guides/releases) remove the legacy Google Sign-In API and name [Credential Manager](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation) as its replacement. That replacement already exists in this package, but Credential Manager alone failed before showing an account picker in Play-installed apps on 3.0.0. A detached trial of 22.0.0 with the legacy path removed passed a packed Capacitor 9 consumer's debug and R8-minified release builds on 2026-12-01; it did not test sign-in. A Play-installed Android 14+ device check of both credential-provider states, sign-out and token refresh gates the native behavior change. See ISSUE-010 and the post-release plan. Recheck when that evidence is available and on each stable Credential Manager or Play Services Auth release.
 
 ## Toolchain hold
 
