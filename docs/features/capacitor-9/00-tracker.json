@@ -6,11 +6,14 @@
     { "id": "inventory", "status": "complete" },
     { "id": "native-and-package-migration", "status": "complete" },
     { "id": "candidate-verification", "status": "complete" },
-    { "id": "release-and-docs", "status": "pending" },
+    { "id": "npm-publication", "status": "complete" },
+    { "id": "registry-consumer", "status": "complete" },
+    { "id": "docs-live", "status": "pending" },
     { "id": "owner-review", "status": "blocked", "awaitingUser": true }
   ],
   "runHistory": [
     { "date": "2026-12-01", "event": "Read package and native guides, npm peer versions and Capacitor 9 upgrade guides; prepared release plan." },
-    { "date": "2026-12-01", "event": "Migrated the package to Capacitor 9 and prepared 4.0.0 release documents. Forced typecheck, lint, build, 35 tests, tarball smoke, podspec syntax, archive content comparison and Android debug plus minified release consumer builds passed. iOS compilation requires macOS." }
+    { "date": "2026-12-01", "event": "Migrated the package to Capacitor 9 and prepared 4.0.0 release documents. Forced typecheck, lint, build, 35 tests, tarball smoke, podspec syntax, archive content comparison and Android debug plus minified release consumer builds passed. iOS compilation requires macOS." },
+    { "date": "2026-12-01", "event": "Owner approved GATE 4 release copy. Commit 0f1bba0 pushed on main; capacitor-auth-manager@4.0.0 published to npm and installed from the registry for CJS/ESM tarball smoke. The private registry consumer passed forced TypeScript, lint, web build, cap sync, Android debug and minified release; its merged manifest has min SDK 26, target SDK 37 and backup disabled. Docs live verification remains open." }
   ]
 }

@@ -3,6 +3,14 @@
 History of closed entries from [`REPORTED-ISSUES.md`](./REPORTED-ISSUES.md), each with its fix date and
 fixing version. Entries are moved here, never deleted.
 
+### ISSUE-014 — The README's persistence value and getIdToken type are wrong
+
+**Status:** RESOLVED · **Fixed:** 2026-12-01 · **Published version:** 4.0.0 · **Reported:** 2026-11-27 from the product PDF series · **Affects:** `README.md` (configuration and API reference)
+
+**Symptom.** The README gave persistence `'none'`, but the config type takes `'memory'`; it typed `getIdToken` as returning `string | null`, while the docs and TypeScript API say `string`.
+
+**Fix and proof.** The 4.0.0 README now uses `'memory'` and `Promise<string>`, checked against the declared API. npm reports 4.0.0 as latest, and the installed registry tarball passed CJS and ESM import smoke. The README is included in that tarball.
+
 ### ISSUE-011 — Rendered Google button cannot return its ID token after One-Tap is suppressed
 
 **Status:** RESOLVED · **Fixed:** 2026-11-10 · **Published version:** 3.2.0 · **Reported:** 2026-11-09 (filed as a second ISSUE-008; renumbered to the next free id on 2026-11-10) · **Affects:** `capacitor-auth-manager@3.1.1`, Google web provider

@@ -10,14 +10,6 @@ Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-I
 
 **Suggested fix.** Describe both Android flows in their real order on the privacy page and the card; replace "secure by default" with the specific behaviour (what is stored, where, under which keys).
 
-### ISSUE-014 — The README's persistence value and getIdToken type are wrong
-
-**Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series · **Affects:** `README.md` (configuration and API reference)
-
-**Symptom.** The README gives persistence `'none'`, but the config type takes `'memory'`; it types `getIdToken` as returning `string | null`, while the docs say `string`. A developer copying the README gets a type error or the wrong expectation.
-
-**Suggested fix.** Generate (or check) the README's option and return types against `src/` types, and make the docs and README agree.
-
 ### ISSUE-013 — The docs site has no comparison pages, and the comparison data is past its refresh
 
 **Status:** OPEN · **Reported:** 2026-11-27 from the product PDF series · **Affects:** `capacitor-auth-manager-docs` (`/compare` answers 404, rechecked 2026-11-27), `docs-data/comparison-hub/competitors.json` (14 rivals, `lastChecked` 2026-11-07)
