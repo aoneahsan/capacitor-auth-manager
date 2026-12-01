@@ -61,7 +61,7 @@ Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-I
   that failure back. Hiding the note with `@SuppressWarnings` would be suppression, not a fix.
 - **Fix plan:** (1) add device-side telemetry for which path signed the user in (`legacy` vs `credential-manager`) and
   the Credential Manager exception class when it fails, through the existing `AuthLogger`/result mapper; (2) on
-  Play-installed builds of two production apps, test Android 14+ devices with Google enabled and disabled as the
+  the shared Play test app's internal and closed builds, test Android 14+ devices with Google enabled and disabled as the
   credential provider; (3) if Credential Manager passes, flip `auto` to Credential Manager first with the legacy
   fallback (minor), then remove `GoogleLegacySignIn` and `play-services-auth` in the next major. If it still
   fails without UI, keep the legacy path until Google ships a supported silent ID-token API, and re-check on every
@@ -83,6 +83,10 @@ Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-I
 - **Priority:** high: latest stable dependency adoption is blocked by a previously observed native sign-in
   regression. Play-installed Android 14+ device evidence for both credential-provider states, sign-out and
   token refresh is required before replacing the working default. Do not infer runtime success from Gradle.
+- **2026-12-01 owner decision:** use one reusable Zaions Play test app across Auth Manager, Native Update and later
+  packages, on internal and closed tracks. Its private plan is in the parent project's
+  `docs/features/shared-play-test-app/`. Do not prompt the owner about starting it or the Google 22 test before
+  **2026-12-15**; he may initiate it earlier. Published 4.0.0 keeps the working 21.6.0 path meanwhile.
 
 ### ISSUE-011 — One Tap uses FedCM-unsupported status methods and draws an inline style under strict CSP
 - **Found:** 2026-11-10 while finishing NetCage `/complete-project` run `2026-11-06-0101`; consumer package `capacitor-auth-manager` 3.2.0.
