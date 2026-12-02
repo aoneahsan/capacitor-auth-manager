@@ -1,8 +1,10 @@
 # Package inventory
 
-Last Updated: 2026-12-01. Version 4.0.0 targets Capacitor 9 only. The 3.x line remains available for Capacitor 7/8 applications.
+Last Updated: 2026-12-02. Version 4.0.0 targets Capacitor 9 only. The 3.x line remains available for Capacitor 7/8 applications.
 
 Yarn 4.18.1 owns the lockfile. `tslib` is the sole runtime dependency; Capacitor and framework packages are consumer peers. This release uses Capacitor core, CLI, Android and iOS 9.0.0, Preferences 9.0.2, ESLint 10.16.0, Rollup 4.69.2 and typescript-eslint 8.74.0. Other direct development dependencies were updated to their current compatible stable releases in `package.json` and `yarn.lock`.
+
+The 2026-12-02 direct dependency pass advanced Angular `common`, `core`, `platform-browser` and `router` from 22.3.0 to 22.3.2. No runtime dependency or published peer range changed; TypeScript remains on the measured 6.0.3 hold below. Forced typecheck, zero-warning lint, package build, 35 behavior tests and the packed ESM/CJS Node import passed. A clean Capacitor 9 consumer built Android debug and R8-minified release variants (206 Gradle tasks); this remains a compile check, not an OAuth sign-in result.
 
 ## Native dependencies and floors
 
