@@ -5,6 +5,15 @@ All notable changes to `capacitor-auth-manager` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.1] — 2026-12-24
+
+Metadata release: no API or behaviour change.
+
+### Changed
+
+- The npm description says what the package does today: Google sign-in on Capacitor and the web. It no longer mentions other providers.
+- Three search keywords added: `google-login`, `capacitor-google-auth`, `social-login`.
+
 ## [4.0.0] — 2026-12-01
 
 ### Breaking changes

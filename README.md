@@ -4,7 +4,7 @@
 
 <h1>capacitor-auth-manager</h1>
 
-<p><strong>Firebase-agnostic Google sign-in for Capacitor and the web — one call, same result on every platform.</strong></p>
+<p><strong>Firebase-agnostic Google sign-in for Capacitor and the web: one call, same result on every platform. Typed React, Vue and Angular adapters.</strong></p>
 
 [![npm version](https://img.shields.io/npm/v/capacitor-auth-manager.svg)](https://www.npmjs.com/package/capacitor-auth-manager)
 [![downloads](https://img.shields.io/npm/dm/capacitor-auth-manager.svg)](https://www.npmjs.com/package/capacitor-auth-manager)
@@ -40,7 +40,7 @@ adapters ship with it, so the sign-in button is a few lines in whichever framewo
 
 | | |
 |---|---|
-| **Version** | `4.0.0` |
+| **Version** | `4.0.1` |
 | **License** | MIT |
 | **Node** | `>=24.0.0` |
 | **Platforms** | Web · iOS · Android |
@@ -478,7 +478,7 @@ Server imports are safe. Configure/prepare/sign in in browser code or client com
 <a id="changelog"></a>
 ## 🔄 Changelog&nbsp;[#](#changelog)
 
-Latest release: **`4.0.0`** — Capacitor 9 support with Android's current build toolchain and an iOS 16 deployment floor. Existing Capacitor 7/8 apps should stay on 3.x until they migrate. See the changelog for the full history.
+Latest release: **`4.0.1`** — a clearer npm description and search keywords, no code change. `4.0` added Capacitor 9 support with Android's current build toolchain and an iOS 16 deployment floor. Existing Capacitor 7/8 apps should stay on 3.x until they migrate. See the changelog for the full history.
 
 Full history: [CHANGELOG.md](https://github.com/aoneahsan/capacitor-auth-manager/blob/main/CHANGELOG.md).
 
@@ -534,4 +534,4 @@ MIT © Ahsan Mahmood — see
 <a id="keywords"></a>
 ## 🏷️ Keywords&nbsp;[#](#keywords)
 
-*capacitor · authentication · google-sign-in · oauth · id-token · capacitor-plugin · react · vue · angular*
+*capacitor · authentication · google-sign-in · google-login · capacitor-google-auth · social-login · oauth · id-token · capacitor-plugin · react · vue · angular*
