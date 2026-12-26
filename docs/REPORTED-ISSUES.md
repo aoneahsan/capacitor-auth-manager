@@ -2,6 +2,28 @@
 
 Open entries below. Resolved entries remain in [RESOLVED-ISSUES.md](./RESOLVED-ISSUES.md).
 
+### ISSUE-018 — Web: the Google button cannot be shown in the page's language
+
+**Status:** OPEN · **Priority:** medium · **Reported:** 2026-12-26 from Waylock's website, which has ten languages · **Affects:** 4.0.1, web · `src/providers/web/google-provider.ts:109`
+
+**Symptom.** The button's words are English whatever the page's language.
+
+**Cause.** `GSI_SRC` is a fixed address without Google's `hl` parameter. In Waylock's own code the button stayed English in all ten languages with only the button's `locale` option set, and was right in all ten once `?hl=<language>` was on the script address.
+
+**Suggested fix.** Take a language option (default: the document's `lang`), send it as `hl`, and load the script again when the language changes.
+
+### ISSUE-017 — Web: a sign-in through the rendered Google button can get no answer
+
+**Status:** OPEN · **Priority:** high · **Reported:** 2026-12-26 from Waylock's website · **Affects:** 4.0.1, web, the rendered-button flow · `src/providers/web/google-provider.ts`, `handleCredential`
+
+**Symptom.** The person finishes Google's window and the page never hears of it: the promise neither resolves nor rejects until it times out.
+
+**Cause.** While a button press is awaited, every response whose `select_by` is not `btn` or `btn_confirm` is ignored. Google also documents `btn_add_session` and `btn_confirm_add_session` for the button. With simulated responses against the published 4.0.1 build, those two and `fedcm_button` got no answer. Not yet seen with a real Google account.
+
+**Suggested fix.** Ignore only the responses Google labels as One Tap or automatic, and accept every button value. Add a test per documented value.
+
+**Waiting on this:** Waylock's website keeps its own Google code until a release fixes 017 and 018.
+
 ### ISSUE-016 — Docs build generates pages but does not exit on Linux
 
 **Status:** OPEN · **Found:** 2026-12-01 during the 4.0.0 docs release · **Affects:** the separate public `capacitor-auth-manager-docs` repository on Node 26.13.1, Yarn 4.18.1 and Docusaurus 3.10.2.
